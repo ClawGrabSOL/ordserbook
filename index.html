@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meet Maxi: The World's First Meme Coin Trading Dog Who Made $10K in a Month | The Orderbook Blog</title>
+  <meta name="description" content="A Golden Retriever mix named Maxi is turning heads in the crypto world after his owner used a custom EEG helmet to let the dog make real trades — earning over $10,000 in just 30 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231a3a6b'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='Georgia,serif' font-weight='bold' fill='white'>OB</text></svg>">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a3a6b;
+      --navy-light: #2451a3;
+      --red: #c0392b;
+      --red-light: #e74c3c;
+      --text: #1a1a1a;
+      --body: #2d3748;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --bg: #f7f8fa;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── TOP DATE BAR ── */
+    .datebar {
+      background: var(--navy);
+      color: #a0aec0;
+      font-size: 11.5px;
+      padding: 7px 0;
+      border-bottom: 1px solid #2451a3;
+    }
+    .datebar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .datebar-left { display: flex; gap: 20px; align-items: center; }
+    .datebar-left span { display: flex; align-items: center; gap: 5px; }
+    .datebar-right { display: flex; gap: 16px; }
+    .datebar-right a {
+      color: #a0aec0;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .datebar-right a:hover { color: #fff; }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 68px;
+      gap: 40px;
+    }
+    .logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .logo-wordmark {
+      font-family: 'Source Serif 4', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .logo-wordmark span {
+      color: var(--red);
+      font-style: italic;
+    }
+    .logo-tagline {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .nav-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      flex: 1;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a5568;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    .nav-links a:hover { background: var(--bg); color: var(--navy); }
+    .nav-links a.active { color: var(--navy); font-weight: 700; }
+    .nav-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: text;
+      min-width: 160px;
+    }
+    .nav-subscribe {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .nav-subscribe:hover { background: var(--navy-light); }
+
+    /* ── SECTION NAV ── */
+    .section-nav {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .section-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .section-nav a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 12px 16px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .section-nav a:hover { color: var(--navy); }
+    .section-nav a.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      max-width: 800px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .breadcrumb a { color: var(--navy-light); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { color: #cbd5e0; }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 800px;
+      margin: 20px auto 60px;
+      padding: 0 24px;
+    }
+
+    .category-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--red);
+    }
+
+    h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .deck {
+      font-family: 'Source Serif 4', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: #4a5568;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* ── META ── */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2451a3, #1a3a6b);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+      border: 2px solid #e2e8f0;
+    }
+    .meta-text { flex: 1; }
+    .author-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .meta-detail { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .meta-actions { display: flex; gap: 8px; align-items: center; }
+    .action-btn {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 500;
+      padding: 7px 14px; border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #fff; color: #4a5568;
+      cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .action-btn.primary {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+    }
+    .action-btn.primary:hover { background: var(--navy-light); }
+
+    /* ── HERO ── */
+    .hero-img-wrap {
+      margin-bottom: 10px;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .img-caption {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+      font-style: italic;
+      line-height: 1.55;
+    }
+    .img-caption strong { font-style: normal; font-weight: 600; color: #4a5568; }
+
+    /* ── BODY COPY ── */
+    .article-body p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 18.5px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--body);
+      margin-bottom: 26px;
+    }
+    .article-body p:first-child::first-letter {
+      font-size: 64px;
+      font-weight: 700;
+      float: left;
+      line-height: 0.85;
+      margin-right: 8px;
+      margin-top: 6px;
+      color: var(--navy);
+      font-family: 'Source Serif 4', serif;
+    }
+    .article-body h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 48px 0 18px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .article-body strong { font-weight: 700; color: #1a202c; }
+
+    /* ── PULL QUOTE ── */
+    blockquote {
+      margin: 44px 0;
+      padding: 32px 40px;
+      border-left: 4px solid var(--navy);
+      background: #f0f4ff;
+      border-radius: 0 8px 8px 0;
+    }
+    blockquote p {
+      font-family: 'Source Serif 4', serif !important;
+      font-size: 22px !important;
+      font-weight: 400 !important;
+      color: var(--navy) !important;
+      font-style: italic;
+      margin: 0 0 14px !important;
+      line-height: 1.7 !important;
+    }
+    blockquote p::first-letter { font-size: 22px !important; float: none !important; margin: 0 !important; }
+    blockquote cite {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ── STATS BOX ── */
+    .stats-box {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 36px;
+      margin: 44px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      position: relative;
+    }
+    .stat-divider {
+      position: absolute;
+      top: 25%; bottom: 25%;
+      width: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+    .stat-divider:first-of-type { left: 33.33%; }
+    .stat-divider:last-of-type { left: 66.66%; }
+    .stat-item .num {
+      font-size: 38px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      letter-spacing: -1.5px;
+      font-family: 'Inter', sans-serif;
+    }
+    .stat-item .lbl {
+      font-size: 11px;
+      color: #90a4c8;
+      margin-top: 6px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .stat-label-bar {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: -28px;
+      margin-bottom: 44px;
+      font-style: italic;
+      padding: 0 4px;
+    }
+
+    /* ── WALLET BOX ── */
+    .wallet-box {
+      background: #f7f8fa;
+      border: 1px solid #dde3ed;
+      border-left: 4px solid var(--navy-light);
+      border-radius: 0 8px 8px 0;
+      padding: 22px 28px;
+      margin: 40px 0;
+    }
+    .wallet-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .wallet-label::before {
+      content: '';
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #48bb78;
+      box-shadow: 0 0 0 3px rgba(72,187,120,0.2);
+    }
+    .wallet-address {
+      font-family: 'Courier New', monospace;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 600;
+      word-break: break-all;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .wallet-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .wallet-note a { color: var(--navy-light); text-decoration: none; }
+    .wallet-note a:hover { text-decoration: underline; }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 48px 0 40px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg);
+      color: #4a5568;
+      padding: 6px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+    .tag:hover { background: #ebf0fb; color: var(--navy); border-color: #c3d0e8; }
+
+    /* ── AUTHOR BIO ── */
+    .author-bio {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 0 0 8px 8px;
+      padding: 28px 32px;
+      display: flex;
+      gap: 22px;
+      margin-bottom: 60px;
+    }
+    .bio-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2451a3, #1a3a6b);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 22px;
+      flex-shrink: 0;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+    .bio-name { font-weight: 700; font-size: 15px; margin-bottom: 2px; color: var(--text); }
+    .bio-title { font-size: 12px; color: var(--navy-light); margin-bottom: 10px; font-weight: 500; }
+    .bio-text { font-size: 13px; color: #4a5568; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #f7f8fa;
+      border-top: 1px solid var(--border);
+    }
+    .footer-nav {
+      background: var(--navy);
+      padding: 18px 0;
+    }
+    .footer-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .footer-logo {
+      font-family: 'Source Serif 4', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+    .footer-logo span { color: #90a4c8; font-style: italic; }
+    .footer-nav-links { display: flex; gap: 24px; list-style: none; }
+    .footer-nav-links a {
+      font-size: 12px; font-weight: 500; color: #90a4c8; text-decoration: none;
+    }
+    .footer-nav-links a:hover { color: #fff; }
+
+    .footer-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 28px;
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer-brand-name {
+      font-family: 'Source Serif 4', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .footer-brand-name span { color: var(--red); font-style: italic; }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #1a202c; margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 9px; }
+    .footer-col a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .footer-col a:hover { color: var(--navy); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 18px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--navy); }
+    .disclaimer { max-width: 560px; font-size: 10.5px; color: #a0aec0; line-height: 1.55; }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 28px; }
+      .stats-box { grid-template-columns: 1fr; }
+      .nav-links, .nav-search, .section-nav, .datebar { display: none; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DATE BAR -->
+  <div class="datebar">
+    <div class="datebar-inner">
+      <div class="datebar-left">
+        <span>📅 Tuesday, April 1, 2025</span>
+      </div>
+      <div class="datebar-right">
+        <a href="#">Newsletter</a>
+        <a href="#">Advertise</a>
+        <a href="#">RSS Feed</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <div class="logo-wordmark">The Orderbook <span>Blog</span></div>
+        <div class="logo-tagline">Finance &amp; Digital Markets</div>
+      </a>
+      <div class="nav-divider"></div>
+      <ul class="nav-links">
+        <li><a href="#">DeFi</a></li>
+        <li><a href="#">Markets</a></li>
+        <li><a href="#">Analysis</a></li>
+        <li><a href="#">Guides</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="nav-search">🔍 &nbsp;Search...</div>
+        <a class="nav-subscribe" href="#">Subscribe</a>
+      </div>
+    </div>
+  </nav>
+
+
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">Meme Coins</a>
+    <span>/</span>
+    Meet Maxi: The World's First Meme Coin Trading Dog
+  </div>
+
+  <!-- ARTICLE -->
+  <div class="article-wrap">
+
+    <div class="category-label">Meme Coins</div>
+
+    <h1>Meet Maxi: The World's First Meme Coin Trading Dog Who Turned $500 Into $10,000 in 30 Days</h1>
+
+    <p class="deck">Using a custom EEG helmet and a Python script wired into pump.fun's API, a Miami engineer claims his golden retriever outperformed 94% of retail traders last month — and the internet is losing its mind.</p>
+
+    <div class="meta-bar">
+      <div class="author-avatar">JR</div>
+      <div class="meta-text">
+        <div class="author-name">Jordan Reyes</div>
+        <div class="meta-detail">Senior Reporter &nbsp;·&nbsp; April 1, 2025, 9:14 AM EDT &nbsp;·&nbsp; 8 min read</div>
+      </div>
+      <div class="meta-actions">
+        <button class="action-btn">🔗 Share</button>
+        <button class="action-btn">𝕏 Tweet</button>
+        <button class="action-btn primary">✉️ Save</button>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE -->
+    <div class="hero-img-wrap">
+      <img src="maxi_dog.webp" alt="Maxi, the golden retriever meme coin trader, wearing glasses while watching financial charts on a TV screen" />
+    </div>
+    <div class="img-caption">
+      <strong>Maxi reviewing open positions on a Tuesday afternoon.</strong> His owner, Daniel Voss, says the dog "gets restless" if kept away from the screen for too long. The EEG headband sits just behind the ears during trading sessions. (Photo: Courtesy of Daniel Voss / The Orderbook Blog)
+    </div>
+
+    <div class="article-body">
+
+      <p><strong>MIAMI —</strong> Most people spend years trying to crack the meme coin market. Maxi did it in 30 days — and he's a dog.</p>
+
+      <p>The 4-year-old golden retriever mix, owned by Miami-based software engineer <strong>Daniel Voss</strong>, has become an unlikely sensation in crypto circles after Voss published a detailed thread last week documenting how his dog generated over <strong>$10,400 in realized profits</strong> trading meme coins on the Solana-based launchpad <strong>pump.fun</strong> — starting from a seed wallet of just $500.</p>
+
+      <p>The setup sounds like something out of a fever dream: a modified Muse S EEG headband, strapped loosely around Maxi's broad head, reads the dog's brainwave patterns in real time. A custom Python script — which Voss spent three months building — translates those neural signals into live buy and sell decisions. When Maxi's alpha wave activity spikes, the system buys. When theta waves dominate, it sells.</p>
+
+      <blockquote>
+        <p>"I built it as a joke at first. Then month one closed and I was up $10k and I just sat there staring at my laptop for about ten minutes straight."</p>
+        <cite>— Daniel Voss, software engineer and Maxi's owner</cite>
+      </blockquote>
+
+      <h2>How It Actually Works</h2>
+
+      <p>Voss, 31, works as a backend engineer at a fintech startup and describes himself as a "hobbyist neuroscience nerd." The idea came, he says, after reading a 2019 academic paper on canine EEG patterns and emotional response. "Dogs have incredibly sensitive emotional states," he told The Orderbook Blog. "They respond to stimuli in ways that are measurable, consistent, and fast. I thought — what if that instinct is actually a signal worth trading?"</p>
+
+      <p>The Muse S headband — a consumer-grade EEG device marketed for meditation and sleep, retailing around $399 — was firmware-modified by Voss to increase its sampling frequency. A Bluetooth bridge streams raw brainwave data into a Raspberry Pi 5 running a signal-processing pipeline he wrote himself.</p>
+
+      <p>When Maxi sits in front of his designated trading station — a monitor displaying pump.fun's live token launch feed — the system monitors his neural activity passively. Tokens cycle across the screen. When Maxi's readings show what Voss calls a <strong>"curiosity spike"</strong> — a specific alpha/beta wave pattern identified through months of baseline testing — the script fires a buy order via pump.fun's API. A drop in activity, or what Voss labels <strong>"disengagement,"</strong> triggers a sell.</p>
+
+      <div class="stats-box">
+        <div class="stat-divider"></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="num">$10,412</span>
+          <span class="lbl">Realized Profit — 30 Days</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">2,084%</span>
+          <span class="lbl">Return on Initial $500</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">73%</span>
+          <span class="lbl">Trade Win Rate</span>
+        </div>
+      </div>
+      <p class="stat-label-bar">Source: pump.fun transaction history, provided by Daniel Voss and independently reviewed by The Orderbook Blog.</p>
+
+      <p>The results — verified by The Orderbook Blog through Voss's pump.fun wallet transaction history — show 847 completed trades over the 30-day period with a win rate of approximately 73%. His single largest trade returned 14x on a token called <strong>$GRRRR</strong>, a dog-themed coin that launched and spiked within minutes of Maxi's system entering a position.</p>
+
+      <h2>The Wallet Behind the Wags</h2>
+
+      <p>Perhaps the most striking element of the story is its transparency. Rather than keeping results private, Voss has made Maxi's trading wallet fully public on the Solana blockchain — allowing anyone to track every entry, exit, and balance in real time without relying on his word alone.</p>
+
+      <div class="wallet-box">
+        <div class="wallet-label">Maxi's Verified On-Chain Trading Wallet — Solana Mainnet</div>
+        <div class="wallet-address">9XYRBKFgJXF25Cw3rS1My1DrLzqvMbJmh5qtL39nJU2V</div>
+        <div class="wallet-note">
+          All trades executed by Maxi's EEG-driven system route through this wallet. The full transaction history is publicly verifiable via
+          <a href="#">Solscan</a> or <a href="#">SolanaFM</a>.
+          Voss has provided The Orderbook Blog with signed proof-of-ownership confirming this wallet belongs exclusively to the Maxi trading system.
+        </div>
+      </div>
+
+      <p>"I wanted full accountability from day one," Voss said. "If Maxi starts losing, everyone will see it. If he keeps winning, they'll see that too." Several independent on-chain analysts have since reviewed the wallet and confirmed the trading patterns are consistent with a high-frequency algorithmic strategy — not manual input.</p>
+
+      <h2>The Dog Behind the Trades</h2>
+
+      <p>In person, Maxi is thoroughly unremarkable — a big, warm, slightly drowsy dog who appears far more interested in belly rubs than blockchain infrastructure. He wears a pair of black-framed reading glasses during sessions, which Voss admits are entirely non-functional. "They just make him look more professional," he said, laughing. "He doesn't seem to mind them at all."</p>
+
+      <p>During a live demonstration for The Orderbook Blog, Maxi entered a position on a token called <strong>$BISCUIT</strong> at roughly $0.000003 per token. Within seven minutes the price had risen 340%. The system automatically sold 80% of the position near the peak. Voss watched without touching a keyboard.</p>
+
+      <blockquote>
+        <p>"He doesn't have confirmation bias. He doesn't FOMO. He doesn't revenge trade after a loss. He just reacts. And apparently, right now, his reactions are worth a lot of money."</p>
+        <cite>— Daniel Voss</cite>
+      </blockquote>
+
+      <h2>The Community Reacts</h2>
+
+      <p>Voss's original thread — titled <em>"I let my dog trade meme coins for a month. Here are the results."</em> — has been viewed over 4.2 million times since posting last Thursday. Reactions range from stunned disbelief to full reverence. Multiple venture capital accounts have reportedly reached out with serious interest.</p>
+
+      <p>The pump.fun community moved immediately. A fan-made token, <strong>$MAXI</strong>, launched within hours of the thread going viral and reached a market cap of over $800,000 before pulling back. A Telegram group, <em>Maxi's Trading Den</em>, now has more than 14,000 members actively tracking the wallet.</p>
+
+      <p>Not everyone is persuaded. Crypto analyst <strong>Sarah Cho</strong>, author of the newsletter <em>Signal vs. Noise</em>, pushed back in a response thread: "You could have thrown darts at the pump.fun launch feed in March and hit 60% winners. That doesn't make the darts gifted." Voss says he intends to run the experiment for a full year before drawing firm conclusions.</p>
+
+      <h2>What Comes Next</h2>
+
+      <p>Voss has filed provisional patents on what he's calling "neuro-alpha signal capture" and is in early conversations with two crypto-native funds he declined to identify. He is also exploring — entirely seriously — the creation of a tokenized fund where Maxi's EEG output drives a shared on-chain strategy accessible to outside investors.</p>
+
+      <p>For now, Maxi seems entirely unbothered by his sudden fame. After the demonstration ended, he padded over to his dog bed, circled it twice, and went to sleep. His wallet still had three open positions.</p>
+
+      <p>All three were up.</p>
+
+    </div>
+
+    <div class="tags">
+      <a class="tag" href="#">pump.fun</a>
+      <a class="tag" href="#">Meme Coins</a>
+      <a class="tag" href="#">Solana</a>
+      <a class="tag" href="#">$MAXI</a>
+      <a class="tag" href="#">Algorithmic Trading</a>
+      <a class="tag" href="#">On-Chain</a>
+      <a class="tag" href="#">Viral</a>
+      <a class="tag" href="#">EEG</a>
+    </div>
+
+    <div class="author-bio">
+      <div class="bio-avatar">JR</div>
+      <div>
+        <div class="bio-name">Jordan Reyes</div>
+        <div class="bio-title">Senior Reporter, The Orderbook Blog — Miami Bureau</div>
+        <div class="bio-text">Jordan has covered digital assets and decentralized finance since 2019. He previously held staff positions at CoinDesk and The Block, and has broken stories on DeFi exploits, meme coin market dynamics, and on-chain forensics. Tips: jordan@The Orderbook Blog.io &nbsp;·&nbsp; 𝕏 @jordanreyes_cl</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-nav">
+      <div class="footer-nav-inner">
+        <a class="footer-logo" href="#">The Orderbook <span>Blog</span></a>
+        <ul class="footer-nav-links">
+          <li><a href="#">News</a></li>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">DeFi</a></li>
+          <li><a href="#">Meme Coins</a></li>
+          <li><a href="#">Analysis</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Newsletter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-brand-name">The Orderbook <span>Blog</span></div>
+        <p>Independent crypto finance journalism covering meme coins, DeFi, Solana, and digital markets. Trusted by over 80,000 monthly readers. Founded 2019, based in Miami, FL.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Coverage</h4>
+        <ul>
+          <li><a href="#">Breaking News</a></li>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">DeFi</a></li>
+          <li><a href="#">Meme Coins</a></li>
+          <li><a href="#">Solana</a></li>
+          <li><a href="#">Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Ethics Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 The Orderbook Blog Media LLC. All rights reserved.</div>
+      <div class="disclaimer">For informational and entertainment purposes only. Nothing herein constitutes financial advice. Meme coin trading involves extreme risk of loss. Past performance — including that of dogs — does not guarantee future results. The Orderbook Blog is not affiliated with pump.fun.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
